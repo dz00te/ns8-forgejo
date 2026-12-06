@@ -26,7 +26,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-forgejo container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-forgejo; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-forgejo -v "${PWD}:/usr/src:Z" docker.io/library/node:26.13.1-slim
+    buildah from --name nodebuilder-forgejo -v "${PWD}:/usr/src:Z" docker.io/library/node:26.14.0-slim
     buildah run nodebuilder-forgejo sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
