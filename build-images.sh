@@ -18,7 +18,7 @@ reponame="forgejo"
 forgejo_version=17.0.1-rootless
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 
 # Create a new empty container image
 container=$(buildah from scratch)
